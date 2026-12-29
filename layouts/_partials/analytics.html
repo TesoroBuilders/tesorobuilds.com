@@ -1,1 +1,1 @@
-{{ with site.Params.cloudflareToken }}{{ if hugo.IsProduction }}<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>{{ end }}{{ end }}
+{{ with site.Params.cloudflareToken }}{{ if hugo.IsProduction }}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>{{ end }}{{ end }}

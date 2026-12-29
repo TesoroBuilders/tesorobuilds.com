@@ -64,7 +64,7 @@ params:
 ## Analytics
 ############################
   # The site token from Cloudflare Web Analytics. Empty = no tracking.
-  cloudflareToken: ""
+  cloudflareToken: "5ece88a27a36493eaa5e232eae448a2c"
 
   # Use each address in that platform's profile, so visits are counted apart.
   # They all show the same page.
