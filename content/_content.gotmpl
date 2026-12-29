@@ -1,0 +1,17 @@
+{{/* Makes one page for each short link and each profile address in hugo.yaml. */}}
+{{ $p := site.Params }}
+{{ $seen := slice }}
+{{ range $p.profileAddresses }}
+{{ $seen = $seen | append . }}
+{{ $.AddPage (dict "path" . "title" site.Title "layout" "links" "sitemap" (dict "disable" true)) }}
+{{ end }}
+{{ $all := slice (dict "name" "book" "url" (or $p.bookingURL "/")) (dict "name" "card" "url" "/tesoro-builders.vcf") }}
+{{ range $p.shortlinks }}{{ $all = $all | append (dict "name" .name "url" .url) }}{{ end }}
+{{ range $all }}
+{{ if not (findRE `^[a-z0-9-]+$` .name) }}{{ errorf "Short link %q: use only lowercase letters, numbers and dashes." .name }}{{ end }}
+{{ if in $seen .name }}{{ errorf "Short link %q is used twice in hugo.yaml." .name }}{{ end }}
+{{ $seen = $seen | append .name }}
+{{ $url := .url }}
+{{ if hasPrefix $url $p.website }}{{ $url = printf "%s%sutm_source=tesorobuilds&utm_medium=shortlink&utm_campaign=%s" $url (cond (in $url "?") "&" "/?") .name }}{{ end }}
+{{ $.AddPage (dict "path" .name "title" site.Title "layout" "go" "params" (dict "go" $url) "sitemap" (dict "disable" true)) }}
+{{ end }}

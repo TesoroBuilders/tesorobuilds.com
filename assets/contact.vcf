@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;;;;
+FN:{{ site.Title }}
+ORG:{{ replace site.Params.legalName "," "\\," }}
+TEL;TYPE=WORK,VOICE:+1{{ replace site.Params.phone "-" "" }}
+EMAIL;TYPE=WORK:{{ site.Params.email }}
+URL:{{ site.Params.website }}
+NOTE:{{ replace site.Params.license "," "\\," }}
+{{ $b := base64Encode ((resources.Get "icon.png").Resize "240x240 jpg q80").Content }}PHOTO;ENCODING=b;TYPE=JPEG:{{ range seq 0 70 (sub (len $b) 1) }}
+ {{ substr $b . 70 }}{{ end }}
+X-ABSHOWAS:COMPANY
+END:VCARD

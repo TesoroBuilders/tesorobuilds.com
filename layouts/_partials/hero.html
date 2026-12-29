@@ -1,0 +1,7 @@
+<header class="hero"><div class="in">
+{{ with resources.Get "logo-white.svg" }}<img class="logo" src="{{ .RelPermalink }}" width="220" height="66" alt="{{ site.Title }}">{{ end }}
+<h1>{{ .h }}</h1>
+{{ range .lines }}<p>{{ . }}</p>
+{{ end }}</div>
+{{ with resources.Get "elevation.svg" }}{{ .Content | safeHTML }}{{ end }}
+</header>

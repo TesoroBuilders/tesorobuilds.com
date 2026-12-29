@@ -1,0 +1,86 @@
+# TesoroBuilds.com settings. This is the only file you need for everyday edits.
+baseURL: "https://tesorobuilds.com/"
+title: "Tesoro Builders"
+locale: en-us
+enableRobotsTXT: true
+disableKinds: ["taxonomy", "term", "RSS", "section"]
+
+params:
+############################
+## Company
+############################
+  # If the legal name or license ever changes, change it here and replace
+  # assets/logo.svg, assets/logo-white.svg, static/share.png and assets/icon.png.
+  legalName: "Tesoro Builders, Inc."
+  license: "Tesoro Builders, Inc. · CSLB #1147207"
+  phone: "909-283-1972"
+  email: "hello@tesorobuildersinc.com"
+  hours: "Mon–Fri, 9:00 AM–5:00 PM. After hours, leave a voicemail."
+  licenseCheckURL: "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=1147207"
+  website: "https://tesorobuildersinc.com"
+  websiteLabel: "TesoroBuildersInc.com"
+
+############################
+## Wording (approved lines: copy them exactly)
+############################
+  tagline: "Unlocking the value in your property."
+  label: "Development · Pre-construction · Construction"
+  line: "We develop and build in San Bernardino and Riverside Counties."
+  description: "Development · Pre-construction · Construction in San Bernardino and Riverside Counties. One accountable partner. Tesoro Builders, Inc. · CSLB #1147207"
+
+############################
+## Buttons
+############################
+  # The page shows this many buttons at most, in this order: call, text, book,
+  # guide, contact card, license, website. The rest become small links.
+  maxButtons: 4
+
+  # Paste the Pipedrive booking link between the quotes. "Start a project" then
+  # becomes "Book a free 30-minute call", and tesorobuilds.com/book goes there.
+  # While it's empty, the button opens an email with three blanks to fill in.
+  bookingURL: ""
+
+  # Change to true only after a test text to the number above reaches you.
+  textButton: false
+
+  # The guide shows up once url has an address.
+  guide:
+    title: "Budget before you design"
+    note: "Free guide for any building project"
+    url: ""
+
+############################
+## Short links for posts
+############################
+  # name = what comes after tesorobuilds.com/   url = where it goes
+  # Use lowercase letters, numbers and dashes. Don't reuse an old name for
+  # something new, because old posts still point to it.
+  # Two are built in: /book (booking) and /card (contact card).
+  shortlinks:
+    - { name: "license", url: "https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=1147207" }
+    - { name: "website", url: "https://tesorobuildersinc.com" }
+
+############################
+## Analytics
+############################
+  # The site token from Cloudflare Web Analytics. Empty = no tracking.
+  cloudflareToken: ""
+
+  # Use each address in that platform's profile, so visits are counted apart.
+  # They all show the same page.
+  profileAddresses: ["ig", "fb", "li", "yt"]
+
+############################
+## Profile icons
+############################
+  # Icons appear in this order. Delete an entry to remove it.
+  # icon = a file name in assets/icons
+  profiles:
+    - { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/tesorobuilders/" }
+    - { name: "Facebook", icon: "facebook", url: "https://www.facebook.com/TesoroBuilders.inc" }
+    - { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/company/tesorobuilders/" }
+    - { name: "YouTube", icon: "youtube", url: "https://www.youtube.com/@TesoroBuilders" }
+    - { name: "X", icon: "x-twitter", url: "https://x.com/TesoroBuilders" }
+    - { name: "Threads", icon: "threads", url: "https://www.threads.com/@tesorobuilders" }
+    # Google: add the Share link from Google Maps, then remove the # below.
+    #- { name: "Google Business Profile", icon: "google", url: "" }

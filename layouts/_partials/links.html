@@ -1,0 +1,25 @@
+{{ $p := site.Params }}
+{{ $tel := printf "+1%s" (replace $p.phone "-" "") }}
+{{ $card := resources.Get "contact.vcf" | resources.ExecuteAsTemplate "tesoro-builders.vcf" site.Home }}
+{{ $body := "I am a (homeowner, lot owner, landlord, tenant, developer, other): %0D%0A%0D%0ACity of the property: %0D%0A%0D%0AWhat I'm planning: %0D%0A" }}
+{{ $all := slice (dict "icon" "call" "url" (printf "tel:%s" $tel) "title" (printf "Call %s" $p.phone) "note" $p.hours) }}
+{{ if $p.textButton }}{{ $all = $all | append (dict "icon" "text" "url" (printf "sms:%s" $tel) "title" "Text us" "note" $p.phone) }}{{ end }}
+{{ if $p.bookingURL }}
+{{ $all = $all | append (dict "icon" "book" "url" $p.bookingURL "title" "Book a free 30-minute call" "note" "Scope, site, timing and budget") }}
+{{ else }}
+{{ $all = $all | append (dict "icon" "email" "url" (printf "mailto:%s?subject=Free%%2030-minute%%20call&body=%s" $p.email (replace $body " " "%20")) "title" "Start a project" "note" "Email us to set up a free 30-minute call") }}
+{{ end }}
+{{ if $p.guide.url }}{{ $all = $all | append (dict "icon" "guide" "url" $p.guide.url "title" $p.guide.title "note" $p.guide.note) }}{{ end }}
+{{ $all = $all | append (dict "icon" "card" "url" $card.RelPermalink "title" "Save our contact" "note" "Add us to your phone") }}
+{{ $all = $all | append (dict "icon" "license" "url" $p.licenseCheckURL "title" "Check our license" "note" "On the CSLB website") }}
+{{ $all = $all | append (dict "icon" "website" "url" (printf "%s/?utm_source=tesorobuilds&utm_medium=links" $p.website) "title" "Visit our website" "note" $p.websiteLabel) }}
+{{ partial "hero.html" (dict "h" $p.tagline "lines" (slice $p.label $p.line)) }}
+<main>
+<nav class="buttons" aria-label="Contact and links">
+{{ range $i, $b := first $p.maxButtons $all }}{{ partial "button.html" (merge $b (dict "class" (cond (eq $i 0) "wide primary" (cond (eq $i 1) "wide" "tile")))) }}{{ end }}
+</nav>
+{{ with after $p.maxButtons $all }}<p class="small">{{ range . }}<a href="{{ .url | safeURL }}">{{ .title }}</a>{{ end }}</p>{{ end }}
+<nav class="profiles" aria-label="Social profiles">
+{{ range $p.profiles }}<a href="{{ .url }}" rel="me noopener" aria-label="{{ .name }}" title="{{ .name }}">{{ with resources.Get (printf "icons/%s.svg" .icon) }}{{ .Content | safeHTML }}{{ else }}{{ errorf "Icon %q not found in assets/icons" .icon }}{{ end }}</a>
+{{ end }}</nav>
+</main>

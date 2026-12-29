@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{ partial "hero.html" (dict "h" "This page doesn't exist." "lines" (slice "The link may be old or mistyped.")) }}
+<main><nav class="buttons" aria-label="Go back">{{ partial "button.html" (dict "class" "wide primary" "icon" "website" "url" site.Home.RelPermalink "title" "See all Tesoro links" "note" "TesoroBuilds.com") }}</nav></main>
+{{ end }}

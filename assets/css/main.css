@@ -1,0 +1,48 @@
+/* Brand colors: red #B82626, charcoal #4A4A4F, ink #231F20 */
+:root{--red:#B82626;--red-dark:#9A1D1D;--mid:#4A4A4F;--ink:#231F20;--line:#D4D5D8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);background:#fff;font:16px/1.45 Poppins,system-ui,sans-serif;text-align:center}
+.hero{color:#fff;background-color:var(--ink);background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:24px 24px;padding-bottom:18px;overflow:hidden}
+.in{max-width:520px;margin:0 auto;padding:28px 22px 0}
+.logo{display:block;width:210px;height:auto;margin:0 auto 18px}
+h1{margin:0 0 12px;font-size:clamp(28px,8vw,36px);line-height:1.15;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.hero p{margin:0 0 4px;font-size:14px;color:#D6D6D8;text-wrap:balance}
+.hero p:first-of-type{color:#fff;font-weight:600}
+/* Drawing and icons: the website's bold rounded set. On dark, red becomes light red. */
+.art{display:block;width:100%;max-width:330px;height:auto;margin:6px auto 0;--soft:#DB9292}
+.art path{stroke:#fff}
+.art [pathLength]{stroke-dasharray:1;animation:draw 1.4s ease-out both}
+.art .f0{fill:var(--ink)}.art .f1{fill:#3A3536}.art .f2{fill:#5C4344}
+.art .red{fill:var(--soft);stroke:none}.art .door{stroke:#fff}
+.art .dim{stroke:var(--soft);animation-delay:.9s}
+.art .late,.art .dash{animation:show .6s ease-out 1s both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+main{width:100%;max-width:480px;margin:16px auto 0;padding:0 18px;position:relative}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;gap:14px;padding:16px;text-align:left;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--mid);border-radius:10px;transition:border-color .15s,background-color .15s,transform .15s}
+.btn svg{flex:none;width:38px;height:38px}
+.rs{stroke:var(--red)}.rf{fill:var(--red)}.ws{stroke:#fff}
+.btn strong{display:block;font-weight:600;line-height:1.25}
+.btn small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--mid)}
+.wide{grid-column:1/-1}
+.tile{flex-direction:column;align-items:flex-start;gap:10px}
+.btn:hover{border-color:var(--red)}
+.btn:active{transform:scale(.985)}
+.primary{color:#fff;background:var(--red);border-color:var(--red);padding:20px 18px}
+.primary strong{font-size:21px}
+.primary svg,.primary small{color:#fff}
+.primary .rs{stroke:#fff}
+.primary:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.small{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;margin:10px 0 0;font-size:14px}
+.small a{padding:11px 4px;color:var(--ink);text-underline-offset:3px}
+.small a:hover{color:var(--red)}
+.profiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px auto 20px}
+.profiles a{display:grid;place-items:center;width:44px;height:44px;color:var(--mid);border:1.5px solid var(--line);border-radius:10px}
+.profiles a:hover{color:var(--red);border-color:var(--red)}
+.profiles svg{width:20px;height:20px;fill:currentColor}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.primary:focus-visible{outline-color:#fff;outline-offset:-6px}
+footer{margin-top:auto;padding:4px 22px 24px;font-size:12.5px;color:var(--mid)}
+main .small:only-child{padding-top:48px}
+@media(prefers-reduced-motion:reduce){.art *{animation:none!important}.btn{transition:none}}

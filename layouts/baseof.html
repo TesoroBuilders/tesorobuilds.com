@@ -1,0 +1,41 @@
+{{- $p := site.Params -}}
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#231F20">
+<title>{{ site.Title }}{{ if .IsHome }} | {{ $p.label }}{{ end }}</title>
+<meta name="description" content="{{ $p.description }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ site.Title }}">
+<meta property="og:description" content="{{ $p.description }}">
+<meta property="og:url" content="{{ site.Home.Permalink }}">
+<meta property="og:image" content="{{ "share.png" | absURL }}">
+<meta name="twitter:card" content="summary_large_image">
+{{ $f4 := resources.Get "fonts/poppins-latin-400-normal.woff2" -}}
+{{ $f6 := resources.Get "fonts/poppins-latin-600-normal.woff2" -}}
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url({{ $f4.RelPermalink }}) format("woff2")}
+@font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url({{ $f6.RelPermalink }}) format("woff2")}
+</style>
+{{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+{{ with resources.Get "icon.png" }}<link rel="icon" type="image/png" sizes="32x32" href="{{ (.Resize "32x32").RelPermalink }}">
+<link rel="apple-touch-icon" href="{{ (.Resize "180x180").RelPermalink }}">{{ end }}
+{{ if or .IsHome (eq .Layout "links") -}}
+<link rel="canonical" href="{{ site.Home.Permalink }}">
+{{ $same := slice -}}
+{{ range $p.profiles }}{{ $same = $same | append .url }}{{ end -}}
+{{ $org := dict "@context" "https://schema.org" "@type" "GeneralContractor" "name" $p.legalName "url" $p.website "logo" ("share.png" | absURL) "image" ("share.png" | absURL) "telephone" (printf "+1-%s" $p.phone) "email" $p.email "slogan" $p.tagline "areaServed" (slice "San Bernardino County, CA" "Riverside County, CA") "sameAs" $same -}}
+<script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
+{{ else }}<meta name="robots" content="noindex">
+{{ end -}}
+{{ partial "analytics.html" . }}
+</head>
+<body>
+{{ block "main" . }}{{ end }}
+<footer>{{ $p.license }}</footer>
+</body>
+</html>

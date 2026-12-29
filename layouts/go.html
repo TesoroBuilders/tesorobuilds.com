@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ $u := .Params.go }}
+{{ partial "hero.html" (dict "h" "Taking you there." "lines" (slice)) }}
+<main><p class="small"><a href="{{ $u | safeURL }}">Continue</a></p></main>
+<noscript><meta http-equiv="refresh" content="0; url={{ $u }}"></noscript>
+<script>addEventListener("load",function(){setTimeout(function(){location.replace({{ $u }})},{{ if site.Params.cloudflareToken }}400{{ else }}0{{ end }})})</script>
+{{ end }}
