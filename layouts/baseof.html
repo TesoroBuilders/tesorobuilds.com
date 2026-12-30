@@ -13,7 +13,10 @@
 <meta property="og:title" content="{{ site.Title }}">
 <meta property="og:description" content="{{ $p.description }}">
 <meta property="og:url" content="{{ site.Home.Permalink }}">
-<meta property="og:image" content="{{ "share.png" | absURL }}">
+<meta property="og:image" content="{{ "share-building.jpg" | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tesoro Builders logo and tagline beside an illustration of a building going from plan to framing to finished">
 <meta name="twitter:card" content="summary_large_image">
 {{ $f4 := resources.Get "fonts/poppins-latin-400-normal.woff2" -}}
 {{ $f6 := resources.Get "fonts/poppins-latin-600-normal.woff2" -}}
@@ -27,8 +30,9 @@
 {{ if or .IsHome (eq .Layout "links") -}}
 <link rel="canonical" href="{{ site.Home.Permalink }}">
 {{ $same := slice -}}
+{{ $logo := (resources.Get "icon.png").Permalink -}}
 {{ range $p.profiles }}{{ $same = $same | append .url }}{{ end -}}
-{{ $org := dict "@context" "https://schema.org" "@type" "GeneralContractor" "name" $p.legalName "url" $p.website "logo" ("share.png" | absURL) "image" ("share.png" | absURL) "telephone" (printf "+1-%s" $p.phone) "email" $p.email "slogan" $p.tagline "areaServed" (slice "San Bernardino County, CA" "Riverside County, CA") "sameAs" $same -}}
+{{ $org := dict "@context" "https://schema.org" "@type" "GeneralContractor" "name" $p.legalName "url" $p.website "logo" $logo "image" $logo "telephone" (printf "+1-%s" $p.phone) "email" $p.email "slogan" $p.tagline "areaServed" (slice "San Bernardino County, CA" "Riverside County, CA") "sameAs" $same -}}
 <script type="application/ld+json">{{ $org | jsonify | safeJS }}</script>
 {{ else }}<meta name="robots" content="noindex">
 {{ end -}}
