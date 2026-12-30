@@ -10,7 +10,7 @@ params:
 ## Company
 ############################
   # If the legal name or license ever changes, change it here and replace
-  # assets/logo.svg, assets/logo-white.svg, static/share.png and assets/icon.png.
+  # assets/logo.svg, assets/logo-white.svg, static/share-building.jpg and assets/icon.png.
   legalName: "Tesoro Builders, Inc."
   license: "Tesoro Builders, Inc. · CSLB #1147207"
   phone: "909-283-1972"

@@ -10,7 +10,7 @@ This repo is public. Keep client names, plans and internal notes out of it, incl
 
 - Links, phone, email and wording: `hugo.yaml`
 - Logo: `assets/logo.svg`, and `assets/logo-white.svg` for the dark header
-- Browser tab icon: `assets/icon.png`. Share preview image: `static/share.png`
+- Browser tab icon: `assets/icon.png`. Share preview image: `static/share-building.jpg`
 
 **Buttons:** four at most. Extra ones become small links on their own.
 
